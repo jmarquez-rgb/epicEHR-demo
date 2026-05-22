@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPIC - Robichaux, Maria E. [MRN 8847229103] - STHS Cardiovascular</title>
+<style>
+  :root {
+    --epic-title: #004B87;
+    --epic-title-dark: #003366;
+    --sths-blue: #004B87;
+    --sths-teal: #00798C;
+    --sths-orange: #F58220;
+    --epic-toolbar: #ECECE5;
+    --epic-toolbar-dark: #C4C4C4;
+    --epic-sidebar-yellow: #FFFACD;
+    --epic-sidebar-yellow-border: #DDD8A8;
+    --epic-tab-bg: #DDDDD5;
+    --epic-tab-active: #FFFFFF;
+    --epic-panel-bg: #FFFFFF;
+    --epic-panel-header: #C9D6E8;
+    --epic-panel-header-text: #1F3864;
+    --epic-border: #A8A8A8;
+    --epic-border-light: #D1D1D1;
+    --epic-text: #1A1A1A;
+    --epic-text-link: #0000EE;
+    --epic-text-muted: #555;
+    --epic-alert-red: #C00000;
+    --epic-alert-bg: #FFE5E5;
+    --epic-row-alt: #F5F5F0;
+    --epic-status-bar: #003366;
+    --epic-success: #047857;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: Tahoma, 'MS Sans Serif', Arial, sans-serif;
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--epic-text);
+    background: #B8B8B8;
+    height: 100%;
+  }
+  .epic-window {
+    background: var(--epic-toolbar);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Title bar - St. Tammany blue */
+  .epic-titlebar {
+    background: linear-gradient(180deg, var(--epic-title) 0%, var(--epic-title-dark) 100%);
+    color: white;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .epic-titlebar .epic-logo {
+    font-style: italic;
+    font-family: 'Times New Roman', serif;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+  }
+  .sths-brand {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    background: rgba(255,255,255,0.12);
+    padding: 2px 10px;
+    border-radius: 3px;
+  }
+  .sths-brand img {
+    height: 18px;
+    background: white;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  /* Menu bar */
+  .epic-menubar {
+    background: var(--epic-toolbar);
+    border-bottom: 1px solid var(--epic-border);
+    padding: 2px 6px;
+    font-size: 11px;
+    display: flex;
+    gap: 12px;
+  }
+  .epic-menubar span {
+    padding: 1px 6px;
+    cursor: default;
+  }
+  .epic-menubar span u {
+    text-decoration: underline;
+  }
+
+  /* Toolbar */
+  .epic-toolbar {
+    background: var(--epic-toolbar);
+    border-bottom: 1px solid var(--epic-border);
+    padding: 3px 4px;
+    display: flex;
+    gap: 1px;
+    overflow-x: auto;
+  }
+  .toolbar-btn {
+    background: linear-gradient(180deg, #F8F8F8 0%, #D4D4D4 100%);
+    border: 1px solid var(--epic-border);
+    border-radius: 2px;
+    padding: 4px 9px;
+    font-size: 10px;
+    min-width: 38px;
+    text-align: center;
+    cursor: default;
+    color: var(--epic-text);
+    white-space: nowrap;
+  }
+  .toolbar-btn.active {
+    background: linear-gradient(180deg, #6A9BD8 0%, var(--sths-blue) 100%);
+    color: white;
+    border-color: var(--epic-title-dark);
+    font-weight: 600;
+  }
+
+  /* Patient header strip */
+  .patient-header {
+    background: linear-gradient(180deg, #FAFAFA 0%, #E4E4DC 100%);
+    border-bottom: 1px solid var(--epic-border);
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 11px;
+    flex-wrap: wrap;
+  }
+  .patient-header .ph-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--epic-title-dark);
+  }
+  .patient-header .ph-item {
+    color: var(--epic-text);
+  }
+  .patient-header .ph-item b {
+    color: var(--epic-text-muted);
+    font-weight: 400;
+  }
+  .patient-header .ph-mrn {
+    background: #FFEB99;
+    border: 1px solid #C9B870;
+    padding: 2px 7px;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    font-size: 11px;
+  }
+
+  /* Workspace */
+  .epic-workspace {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    background: #C8C8C8;
+    min-height: 0;
+  }
+
+  /* Left module nav */
+  .epic-modules {
+    width: 130px;
+    background: var(--epic-toolbar);
+    border-right: 1px solid var(--epic-border);
+    padding: 4px 0;
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+  .module-section {
+    font-size: 9px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--epic-text-muted);
+    padding: 6px 8px 2px;
+    border-top: 1px solid var(--epic-border-light);
+    background: #E0E0D8;
+  }
+  .module-section:first-child {
+    border-top: none;
+  }
+  .module-item {
+    padding: 3px 8px;
+    font-size: 10px;
+    cursor: default;
+    color: var(--epic-text-link);
+    line-height: 1.5;
+  }
+  .module-item:hover {
+    background: #E0E8F0;
+  }
+  .module-item.active {
+    background: white;
+    color: var(--epic-text);
+    font-weight: 700;
+    border-left: 3px solid var(--sths-orange);
+    padding-left: 5px;
+  }
+
+  /* Center content */
+  .epic-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #ECECE5;
+    min-width: 0;
+  }
+
+  /* Tabs */
+  .epic-tabs {
+    background: var(--epic-toolbar);
+    border-bottom: 1px solid var(--epic-border);
+    padding: 4px 4px 0;
+    display: flex;
+    gap: 1px;
+  }
+  .epic-tab {
+    background: var(--epic-tab-bg);
+    border: 1px solid var(--epic-border);
+    border-bottom: none;
+    padding: 5px 14px;
+    font-size: 10px;
+    border-radius: 3px 3px 0 0;
+    cursor: default;
+    color: var(--epic-text-muted);
+  }
+  .epic-tab.active {
+    background: var(--epic-tab-active);
+    color: var(--epic-text);
+    font-weight: 700;
+    margin-bottom: -1px;
+    padding-bottom: 6px;
+  }
+
+  /* Allergy alert strip */
+  .alert-strip {
+    background: var(--epic-alert-bg);
+    border: 1px solid var(--epic-alert-red);
+    color: var(--epic-alert-red);
+    padding: 5px 10px;
+    margin: 4px 4px 0;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .alert-strip .alert-icon {
+    background: var(--epic-alert-red);
+    color: white;
+    width: 18px;
+    height: 18px;
+    text-align: center;
+    border-radius: 50%;
+    font-family: 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .alert-strip .alert-detail {
+    font-weight: 400;
+    color: var(--epic-text);
+  }
+
+  /* Main split */
+  .epic-main {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    min-height: 0;
+  }
+  .demographics-sidebar {
+    width: 230px;
+    background: var(--epic-sidebar-yellow);
+    border-right: 1px solid var(--epic-sidebar-yellow-border);
+    padding: 8px;
+    overflow-y: auto;
+    flex-shrink: 0;
+    font-size: 10px;
+  }
+  .demo-section {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #D8D2A0;
+  }
+  .demo-section:last-child {
+    border-bottom: none;
+  }
+  .demo-name {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--epic-title-dark);
+    margin-bottom: 3px;
+  }
+  .demo-line {
+    margin-bottom: 2px;
+    line-height: 1.4;
+  }
+  .demo-line b {
+    font-weight: 400;
+    color: var(--epic-text-muted);
+  }
+  .demo-header {
+    font-weight: 700;
+    color: var(--epic-title-dark);
+    font-size: 10px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid #D8D2A0;
+  }
+  .demo-link {
+    color: var(--epic-text-link);
+    text-decoration: underline;
+  }
+  .demo-callout {
+    background: #FFE5A0;
+    border: 1px solid #D4A800;
+    padding: 4px 6px;
+    margin-top: 4px;
+    border-radius: 2px;
+    font-size: 10px;
+    color: #5C4400;
+  }
+  .demo-callout b {
+    color: #5C4400;
+    font-weight: 700;
+  }
+
+  /* Panels area */
+  .panels-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: min-content;
+    gap: 4px;
+    background: #ECECE5;
+  }
+  .panel {
+    background: var(--epic-panel-bg);
+    border: 1px solid var(--epic-border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .panel-wide {
+    grid-column: span 2;
+  }
+  .panel-header {
+    background: linear-gradient(180deg, #E0EAF5 0%, var(--epic-panel-header) 100%);
+    color: var(--epic-panel-header-text);
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--epic-border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .panel-header .panel-action {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--epic-text-link);
+    text-decoration: underline;
+    font-weight: 400;
+  }
+  .panel-body {
+    padding: 5px 7px;
+    overflow-y: auto;
+  }
+  .panel-body.compact {
+    padding: 2px 4px;
+  }
+
+  /* Tables */
+  .epic-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+  }
+  .epic-table th {
+    background: #E0EAF5;
+    color: var(--epic-panel-header-text);
+    padding: 3px 6px;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 1px solid var(--epic-border-light);
+    font-size: 10px;
+  }
+  .epic-table td {
+    padding: 3px 6px;
+    border-bottom: 1px solid var(--epic-border-light);
+    vertical-align: top;
+  }
+  .epic-table tr:nth-child(even) td {
+    background: var(--epic-row-alt);
+  }
+  .epic-table .data-link {
+    color: var(--epic-text-link);
+    text-decoration: underline;
+  }
+
+  /* Severity badges */
+  .severity {
+    display: inline-block;
+    padding: 0 5px;
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .sev-high { background: var(--epic-alert-bg); color: var(--epic-alert-red); border: 1px solid #C00000; }
+  .sev-med { background: #FFF4D6; color: #8B6914; border: 1px solid #C9B870; }
+  .sev-low { background: #E5F5E5; color: var(--epic-success); border: 1px solid #047857; }
+
+  /* Cardiac-specific recent vitals/results */
+  .vitals-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .vital-tile {
+    background: #F8FAFB;
+    border: 1px solid var(--epic-border-light);
+    padding: 5px 6px;
+    text-align: center;
+  }
+  .vital-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    color: var(--epic-text-muted);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .vital-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--epic-text);
+    margin-top: 2px;
+  }
+  .vital-value.abnormal {
+    color: var(--epic-alert-red);
+  }
+  .vital-value.normal {
+    color: var(--epic-success);
+  }
+  .vital-date {
+    font-size: 9px;
+    color: var(--epic-text-muted);
+    margin-top: 1px;
+  }
+
+  /* Status bar */
+  .epic-statusbar {
+    background: var(--epic-status-bar);
+    color: white;
+    padding: 4px 12px;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .epic-statusbar .status-item {
+    border-right: 1px solid #4A6FA5;
+    padding-right: 14px;
+  }
+  .epic-statusbar .status-item:last-child {
+    border-right: none;
+    margin-left: auto;
+    padding-right: 0;
+    font-family: 'Courier New', monospace;
+  }
+  .pop-source-tag {
+    background: var(--sths-orange);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 9px;
+    letter-spacing: 0.4px;
+  }
+
+  /* Care gap / clinical alert */
+  .clinical-alert {
+    background: #FFF8E0;
+    border-left: 3px solid var(--sths-orange);
+    padding: 5px 8px;
+    margin: 4px 0;
+    font-size: 10px;
+  }
+  .clinical-alert b {
+    color: var(--sths-orange);
+    text-transform: uppercase;
+    font-size: 9px;
+    letter-spacing: 0.4px;
+  }
+</style>
+</head>
+<body>
+<div class="epic-window">
+
+  <!-- Title bar -->
+  <div class="epic-titlebar">
+    <span class="epic-logo">Epic</span>
+    <span>Hyperspace - St. Tammany Health System - PRD</span>
+    <div class="sths-brand">
+      <img src="https://www.sttammany.health/master/design001/assets/images/header/STTHS_Headder-Logo.png" alt="STHS">
+      <span>Cardiovascular Clinic - Covington</span>
+    </div>
+  </div>
+
+  <!-- Menu bar -->
+  <div class="epic-menubar">
+    <span><u>E</u>pic</span><span><u>F</u>ile</span><span>E<u>d</u>it</span>
+    <span><u>V</u>iew</span><span><u>T</u>ools</span><span><u>R</u>eports</span><span><u>H</u>elp</span>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="epic-toolbar">
+    <div class="toolbar-btn">Home</div>
+    <div class="toolbar-btn active">Chart</div>
+    <div class="toolbar-btn">Encounter</div>
+    <div class="toolbar-btn">Sched</div>
+    <div class="toolbar-btn">Reg</div>
+    <div class="toolbar-btn">Rx</div>
+    <div class="toolbar-btn">Orders</div>
+    <div class="toolbar-btn">Notes</div>
+    <div class="toolbar-btn">Results</div>
+    <div class="toolbar-btn">Coverage</div>
+    <div class="toolbar-btn">In Basket</div>
+  </div>
+
+  <!-- Patient header strip -->
+  <div class="patient-header">
+    <span class="ph-name">Robichaux, Maria E.</span>
+    <span class="ph-item"><b>Female</b> 64 y.o.</span>
+    <span class="ph-item"><b>DOB:</b> 03/14/1961</span>
+    <span class="ph-item"><b>PCP:</b> Boudreaux, A. MD</span>
+    <span class="ph-item"><b>Cardiologist:</b> Patel, M. MD</span>
+    <span class="ph-mrn">MRN 8847229103</span>
+    <span class="ph-item" style="margin-left:auto"><b>CSN:</b> 4471098822</span>
+    <span class="ph-item"><b>Status:</b> Outpatient</span>
+  </div>
+
+  <!-- Workspace -->
+  <div class="epic-workspace">
+
+    <!-- Left module nav -->
+    <div class="epic-modules">
+      <div class="module-section">Patient Chart</div>
+      <div class="module-item active">SnapShot</div>
+      <div class="module-item">Synopsis</div>
+      <div class="module-item">Problem List</div>
+      <div class="module-item">Allergies</div>
+      <div class="module-item">Medications</div>
+      <div class="module-item">Histories</div>
+      <div class="module-item">Demographics</div>
+      <div class="module-item">Coverage</div>
+      <div class="module-section">Cardiology</div>
+      <div class="module-item">Cardiac Hx</div>
+      <div class="module-item">Echo / EKG</div>
+      <div class="module-item">Cath Reports</div>
+      <div class="module-item">Care Plans</div>
+      <div class="module-section">Encounters</div>
+      <div class="module-item">Recent Visits</div>
+      <div class="module-item">Visit Navigator</div>
+      <div class="module-item">Documents</div>
+      <div class="module-item">Lab Results</div>
+      <div class="module-item">Imaging</div>
+      <div class="module-section">Communications</div>
+      <div class="module-item">MyChart Msgs</div>
+      <div class="module-item">Letters</div>
+      <div class="module-item">Referrals</div>
+    </div>
+
+    <!-- Center content -->
+    <div class="epic-content">
+
+      <!-- Tabs -->
+      <div class="epic-tabs">
+        <div class="epic-tab active">SnapShot</div>
+        <div class="epic-tab">Cardiology Synopsis</div>
+        <div class="epic-tab">Recent Care Everywhere</div>
+        <div class="epic-tab">Episodes of Care</div>
+        <div class="epic-tab">Care Coordination</div>
+      </div>
+
+      <!-- Allergy alert -->
+      <div class="alert-strip">
+        <span class="alert-icon">!</span>
+        <span>ALLERGY ALERT</span>
+        <span class="alert-detail">Penicillin (Severe - Anaphylaxis) &middot; Sulfa drugs (Moderate - Rash) &middot; Iodinated Contrast (Moderate) &middot; Last verified 04/22/2026</span>
+      </div>
+
+      <!-- Main: sidebar + panels -->
+      <div class="epic-main">
+
+        <!-- Yellow demographics sidebar -->
+        <div class="demographics-sidebar">
+          <div class="demo-section">
+            <div class="demo-name">Robichaux, Maria E.</div>
+            <div class="demo-line">F &middot; 64 y.o. &middot; English</div>
+            <div class="demo-line">DOB 03/14/1961</div>
+            <div class="demo-line"><b>SSN:</b> xxx-xx-7291</div>
+          </div>
+
+          <div class="demo-section">
+            <div class="demo-header">Reason for Call</div>
+            <div class="demo-callout">
+              <b>Post-PCI Day 42</b><br>
+              Patient reports chest tightness x2 hours, no SOB. Last stent 04/12/2026 (LAD).
+            </div>
+          </div>
+
+          <div class="demo-section">
+            <div class="demo-header">Address</div>
+            <div class="demo-line">812 Oak Grove Lane</div>
+            <div class="demo-line">Covington, LA 70433</div>
+            <div class="demo-line">St. Tammany Parish</div>
+          </div>
+
+          <div class="demo-section">
+            <div class="demo-header">Phone</div>
+            <div class="demo-line"><b>Home:</b> <span class="demo-link">(985) 555-2847</span></div>
+            <div class="demo-line"><b>Mobile:</b> <span class="demo-link">(985) 555-7012</span></div>
+          </div>
+
+          <div class="demo-section">
+            <div class="demo-header">MyChart</div>
+            <div class="demo-line">mrobichaux@email.com</div>
+            <div class="demo-line"><b>Status:</b> Active since 2018</div>
+            <div class="demo-line"><b>Last login:</b> 05/19/2026</div>
+          </div>
+
+          <div class="demo-section">
+            <div class="demo-header">Emergency Contact</div>
+            <div class="demo-line">Robichaux, Jean (Spouse)</div>
+            <div class="demo-line">(985) 555-6633</div>
+          </div>
+
+          <div class="demo-section">
+            <div class="demo-header">Care Team</div>
+            <div class="demo-line"><b>PCP:</b> Boudreaux, A. MD</div>
+            <div class="demo-line"><b>Cardio:</b> Patel, M. MD</div>
+            <div class="demo-line"><b>Endo:</b> Nguyen, L. MD</div>
+            <div class="demo-line"><b>NP:</b> Williams, K. NP</div>
+          </div>
+
+          <div class="demo-section">
+            <div class="demo-header">Preferred Pharmacy</div>
+            <div class="demo-line">CVS Pharmacy #4471</div>
+            <div class="demo-line">2845 Hwy 190</div>
+            <div class="demo-line">Covington LA 70433</div>
+          </div>
+        </div>
+
+        <!-- Panels -->
+        <div class="panels-area">
+
+          <!-- Recent Vitals -->
+          <div class="panel panel-wide">
+            <div class="panel-header">
+              Recent Vitals &amp; Cardiac Indicators
+              <span class="panel-action">View Trending</span>
+            </div>
+            <div class="panel-body">
+              <div class="vitals-row">
+                <div class="vital-tile">
+                  <div class="vital-label">Blood Pressure</div>
+                  <div class="vital-value">138 / 84</div>
+                  <div class="vital-date">04/22/2026</div>
+                </div>
+                <div class="vital-tile">
+                  <div class="vital-label">Heart Rate</div>
+                  <div class="vital-value normal">72 bpm</div>
+                  <div class="vital-date">04/22/2026</div>
+                </div>
+                <div class="vital-tile">
+                  <div class="vital-label">LDL Cholesterol</div>
+                  <div class="vital-value abnormal">142</div>
+                  <div class="vital-date">03/08/2026</div>
+                </div>
+                <div class="vital-tile">
+                  <div class="vital-label">Ejection Fraction</div>
+                  <div class="vital-value">55%</div>
+                  <div class="vital-date">04/12/2026</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Cardiac Problems -->
+          <div class="panel">
+            <div class="panel-header">
+              Active Problems (Cardiac)
+              <span class="panel-action">Reconcile</span>
+            </div>
+            <div class="panel-body compact">
+              <table class="epic-table">
+                <tr>
+                  <th>Problem</th><th>Onset</th>
+                </tr>
+                <tr>
+                  <td><b>CAD</b> - s/p PCI w/ DES to LAD</td>
+                  <td>04/12/2026</td>
+                </tr>
+                <tr>
+                  <td><b>Hypertension</b>, essential</td>
+                  <td>2014</td>
+                </tr>
+                <tr>
+                  <td><b>Hyperlipidemia</b>, mixed</td>
+                  <td>2016</td>
+                </tr>
+                <tr>
+                  <td><b>Type 2 Diabetes Mellitus</b></td>
+                  <td>2019</td>
+                </tr>
+                <tr>
+                  <td><b>Obesity</b>, BMI 31.4</td>
+                  <td>2018</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- Cardiac Medications -->
+          <div class="panel">
+            <div class="panel-header">
+              Active Medications (Cardiac)
+              <span class="panel-action">Med Rec</span>
+            </div>
+            <div class="panel-body compact">
+              <table class="epic-table">
+                <tr>
+                  <th>Medication</th><th>Dose</th>
+                </tr>
+                <tr>
+                  <td><b>Clopidogrel</b> (Plavix)</td>
+                  <td>75 mg PO daily</td>
+                </tr>
+                <tr>
+                  <td><b>Aspirin EC</b></td>
+                  <td>81 mg PO daily</td>
+                </tr>
+                <tr>
+                  <td><b>Atorvastatin</b> (Lipitor)</td>
+                  <td>80 mg PO QHS</td>
+                </tr>
+                <tr>
+                  <td><b>Metoprolol Succinate</b></td>
+                  <td>50 mg PO daily</td>
+                </tr>
+                <tr>
+                  <td><b>Lisinopril</b></td>
+                  <td>20 mg PO daily</td>
+                </tr>
+                <tr>
+                  <td><b>Metformin</b></td>
+                  <td>1000 mg PO BID</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- Recent Cardiology Encounters -->
+          <div class="panel panel-wide">
+            <div class="panel-header">
+              Recent Cardiology Encounters
+              <span class="panel-action">View All Encounters</span>
+            </div>
+            <div class="panel-body compact">
+              <table class="epic-table">
+                <tr>
+                  <th style="width:80px">Date</th>
+                  <th>Encounter</th>
+                  <th>Provider</th>
+                  <th style="width:90px">Department</th>
+                  <th style="width:80px">Status</th>
+                </tr>
+                <tr>
+                  <td><b>05/14/2026</b></td>
+                  <td>Post-PCI Follow-up <span class="data-link">(Scheduled)</span></td>
+                  <td>Patel, M. MD</td>
+                  <td>STHS Cardiovascular - Covington</td>
+                  <td><span class="severity sev-low">Upcoming</span></td>
+                </tr>
+                <tr>
+                  <td><b>04/22/2026</b></td>
+                  <td>Annual Physical &amp; Cardiac Risk Review</td>
+                  <td>Boudreaux, A. MD</td>
+                  <td>STPN Covington</td>
+                  <td><span class="severity sev-low">Complete</span></td>
+                </tr>
+                <tr>
+                  <td><b>04/12/2026</b></td>
+                  <td><b>PCI w/ DES to LAD</b> <span class="data-link">(Op Note)</span></td>
+                  <td>Patel, M. MD</td>
+                  <td>STPH Cath Lab</td>
+                  <td><span class="severity sev-low">Complete</span></td>
+                </tr>
+                <tr>
+                  <td><b>04/10/2026</b></td>
+                  <td>NSTEMI - Admission via ED <span class="data-link">(Discharge Summary)</span></td>
+                  <td>Patel, M. MD</td>
+                  <td>STPH Cardiac Stepdown</td>
+                  <td><span class="severity sev-low">Complete</span></td>
+                </tr>
+                <tr>
+                  <td><b>03/08/2026</b></td>
+                  <td>Lipid Panel &amp; HbA1c</td>
+                  <td>FMOL Lab Services</td>
+                  <td>Covington</td>
+                  <td><span class="severity sev-low">Complete</span></td>
+                </tr>
+                <tr>
+                  <td><b>02/19/2026</b></td>
+                  <td>Cardiology Consult - Stable Angina Workup</td>
+                  <td>Patel, M. MD</td>
+                  <td>STHS Cardiovascular - Covington</td>
+                  <td><span class="severity sev-low">Complete</span></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- Recent Procedures / Results -->
+          <div class="panel">
+            <div class="panel-header">
+              Recent Cardiac Studies
+              <span class="panel-action">View Full Report</span>
+            </div>
+            <div class="panel-body compact">
+              <table class="epic-table">
+                <tr>
+                  <th>Study</th>
+                  <th>Date</th>
+                  <th>Result</th>
+                </tr>
+                <tr>
+                  <td><b>EKG</b> 12-lead</td>
+                  <td>04/22/26</td>
+                  <td>NSR, no acute changes</td>
+                </tr>
+                <tr>
+                  <td><b>Echo</b> (TTE)</td>
+                  <td>04/12/26</td>
+                  <td>EF 55%, mild MR</td>
+                </tr>
+                <tr>
+                  <td><b>L Heart Cath</b></td>
+                  <td>04/12/26</td>
+                  <td><span class="data-link">95% LAD lesion, stented</span></td>
+                </tr>
+                <tr>
+                  <td><b>Troponin</b> peak</td>
+                  <td>04/10/26</td>
+                  <td>3.42 ng/mL (elevated)</td>
+                </tr>
+                <tr>
+                  <td><b>Stress Test</b></td>
+                  <td>02/19/26</td>
+                  <td>Positive, anterior</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- Coverage -->
+          <div class="panel">
+            <div class="panel-header">
+              Coverage &amp; Benefits
+              <span class="panel-action">Verify Eligibility</span>
+            </div>
+            <div class="panel-body compact">
+              <table class="epic-table">
+                <tr>
+                  <th>Plan</th><th>Type</th><th>Status</th>
+                </tr>
+                <tr>
+                  <td><b>BCBS Louisiana</b> PPO Gold</td>
+                  <td>Primary</td>
+                  <td style="color:#047857;font-weight:700">Active</td>
+                </tr>
+                <tr>
+                  <td>Medicare Part B</td>
+                  <td>Secondary</td>
+                  <td style="color:#047857;font-weight:700">Active</td>
+                </tr>
+              </table>
+              <div style="padding:5px 0 2px;font-size:10px;color:var(--epic-text-muted)">
+                Group: STHS-EMP-2026 &middot; Member ID: XJP-887412903<br>
+                Spec copay: $45 &middot; Deductible met: $1,247 / $2,500<br>
+                <b>Cardiac procedures:</b> Prior auth on file thru 10/12/2026
+              </div>
+            </div>
+          </div>
+
+          <!-- Clinical Alerts / Care Gaps -->
+          <div class="panel panel-wide">
+            <div class="panel-header">
+              Clinical Alerts &amp; Care Gaps
+              <span class="panel-action">Acknowledge</span>
+            </div>
+            <div class="panel-body">
+              <div class="clinical-alert">
+                <b>Post-PCI Day 42</b> &middot; Patient is within the 90-day high-risk window post-stent. Any chest discomfort warrants urgent cardiology evaluation per STHS Chest Pain Protocol. <b>DAPT compliance critical</b> through 04/12/2027.
+              </div>
+              <div class="clinical-alert">
+                <b>Care Gap</b> &middot; LDL 142 (goal &lt;70 post-PCI). Atorvastatin recently increased to 80 mg. Recheck due 06/12/2026.
+              </div>
+              <div class="clinical-alert">
+                <b>Annual</b> &middot; Mammogram due 09/2026 &middot; Flu vaccine due Fall 2026
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status bar -->
+  <div class="epic-statusbar">
+    <span class="status-item"><b>User:</b> williams.k@stph.org (NP)</span>
+    <span class="status-item"><b>Dept:</b> STHS Cardiovascular - Covington</span>
+    <span class="status-item"><b>Login:</b> 08:14 CDT</span>
+    <span class="pop-source-tag">FHIR Pop via NCC</span>
+    <span class="status-item">v 2026.1 &middot; STPH-PRD-02</span>
+  </div>
+
+</div>
+</body>
+</html>
